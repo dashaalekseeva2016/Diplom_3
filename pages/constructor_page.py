@@ -29,22 +29,13 @@ class ConstructorPage(BasePage):
     
     @allure.step('Проверка, что модальное окно закрыто')
     def is_modal_closed(self):
-        try:
-            self.wait_for_element_invisible(ConstructorPageLocators.INGREDIENT_DETAILS_MODAL)
-            return True
-        except:
-            return False
-    
+        self.wait_for_element_invisible(ConstructorPageLocators.INGREDIENT_DETAILS_MODAL)
+        return True
+        
     @allure.step('Получение счетчика ингредиента')
     def get_ingredient_counter(self):
-        try:
-            element = self.wait.until(
-                EC.presence_of_element_located(ConstructorPageLocators.BUN_COUNTER)
-            )
-            text = element.text
-            return int(text) if text else 0
-        except TimeoutException:
-            return 0
+        element = self.wait.until(EC.visibility_of_element_located(ConstructorPageLocators.BUN_COUNTER))
+        return int(element.text)
     
     @allure.step('Добавление ингредиента в заказ')
     def add_ingredient_to_order(self):

@@ -39,16 +39,9 @@ class OrderFeedPage(BasePage):
 
     @allure.step('Получить список заказов в работе')
     def get_orders_list(self):
-        try:
-            orders_text = self.get_text_from_element_orders_in_progress()
-            print(f"Текст из раздела 'В работе': '{orders_text}'")
-
-            if orders_text:
-                import re
-                orders_list = re.findall(r'\d+', orders_text)
-                print(f"Список заказов: {orders_list}")
-                return orders_list
-            return []
-        except Exception as e:
-            print(f"Ошибка при получении списка заказов: {e}")
-            return []
+        orders_text = self.get_text_from_element_orders_in_progress()
+    
+        import re
+        orders_list = re.findall(r'\d+', orders_text)
+    
+        return orders_list
